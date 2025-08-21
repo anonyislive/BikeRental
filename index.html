@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BikeRent - Premium Bike Rental Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-motorcycle"></i>
+                    <span>BikeRent</span>
+                </div>
+                <nav class="nav-menu" id="navMenu">
+                    <a href="#" data-page="home" class="nav-link active">Home</a>
+                    <a href="#" data-page="bikes" class="nav-link">Bikes</a>
+                    <a href="#" data-page="about" class="nav-link">About</a>
+                    <a href="#" data-page="contact" class="nav-link">Contact</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="btn btn--outline btn--sm" id="loginBtn">Login</button>
+                    <button class="btn btn--primary btn--sm" id="signupBtn">Sign Up</button>
+                    <div class="user-menu hidden" id="userMenu">
+                        <button class="btn btn--outline btn--sm" id="dashboardBtn">Dashboard</button>
+                        <button class="btn btn--secondary btn--sm" id="logoutBtn">Logout</button>
+                    </div>
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Home Page -->
+        <div id="homePage" class="page active">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="hero-content">
+                    <h1>Find Your Perfect Ride</h1>
+                    <p>Rent premium bikes for your next adventure. Doorstep delivery, flexible booking, and unmatched service.</p>
+                    
+                    <!-- Quick Search -->
+                    <div class="search-bar">
+                        <div class="search-field">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <select id="locationFilter" class="form-control">
+                                <option value="">Select Location</option>
+                            </select>
+                        </div>
+                        <div class="search-field">
+                            <i class="fas fa-calendar"></i>
+                            <input type="date" id="pickupDate" class="form-control" placeholder="Pickup Date">
+                        </div>
+                        <div class="search-field">
+                            <i class="fas fa-calendar"></i>
+                            <input type="date" id="returnDate" class="form-control" placeholder="Return Date">
+                        </div>
+                        <button class="btn btn--primary" id="searchBikes">
+                            <i class="fas fa-search"></i>
+                            Search
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <i class="fas fa-motorcycle hero-icon"></i>
+                </div>
+            </section>
+
+            <!-- Featured Bikes -->
+            <section class="section featured-bikes">
+                <div class="container">
+                    <h2 class="section-title">Featured Bikes</h2>
+                    <div class="bikes-grid" id="featuredBikes">
+                        <!-- Featured bikes will be populated here -->
+                    </div>
+                    <div class="section-cta">
+                        <button class="btn btn--outline" data-page="bikes">View All Bikes</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How It Works -->
+            <section class="section how-it-works">
+                <div class="container">
+                    <h2 class="section-title">How It Works</h2>
+                    <div class="steps-grid">
+                        <div class="step">
+                            <div class="step-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <h3>Search & Select</h3>
+                            <p>Browse our wide range of bikes and find the perfect one for your needs.</p>
+                        </div>
+                        <div class="step">
+                            <div class="step-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <h3>Book & Pay</h3>
+                            <p>Choose your dates, upload documents, and make secure payment.</p>
+                        </div>
+                        <div class="step">
+                            <div class="step-icon">
+                                <i class="fas fa-motorcycle"></i>
+                            </div>
+                            <h3>Ride & Enjoy</h3>
+                            <p>Get doorstep delivery or pickup from our locations and enjoy your ride.</p>
+                        </div>
+                        <div class="step">
+                            <div class="step-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <h3>Rate & Review</h3>
+                            <p>Share your experience and help other riders make better choices.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials -->
+            <section class="section testimonials">
+                <div class="container">
+                    <h2 class="section-title">What Our Customers Say</h2>
+                    <div class="testimonials-grid" id="testimonialsContainer">
+                        <!-- Testimonials will be populated here -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features -->
+            <section class="section features">
+                <div class="container">
+                    <h2 class="section-title">Why Choose BikeRent?</h2>
+                    <div class="features-grid">
+                        <div class="feature">
+                            <i class="fas fa-clock"></i>
+                            <h4>24/7 Support</h4>
+                            <p>Round the clock customer assistance</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-shipping-fast"></i>
+                            <h4>Doorstep Delivery</h4>
+                            <p>Free delivery to your location</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-tools"></i>
+                            <h4>Well Maintained</h4>
+                            <p>Regularly serviced and sanitized bikes</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-shield-alt"></i>
+                            <h4>Secure Payments</h4>
+                            <p>Multiple payment options with security</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Bikes Listing Page -->
+        <div id="bikesPage" class="page">
+            <div class="page-header">
+                <div class="container">
+                    <h1>Available Bikes</h1>
+                    <p>Find the perfect bike for your journey</p>
+                </div>
+            </div>
+            
+            <div class="container">
+                <div class="bikes-layout">
+                    <!-- Filters Sidebar -->
+                    <aside class="filters-sidebar">
+                        <div class="filter-section">
+                            <h3>Filters</h3>
+                            <button class="btn btn--outline btn--sm" id="clearFilters">Clear All</button>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <h4>Location</h4>
+                            <select id="locationFilterSidebar" class="form-control">
+                                <option value="">All Locations</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <h4>Brand</h4>
+                            <select id="brandFilter" class="form-control">
+                                <option value="">All Brands</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <h4>Type</h4>
+                            <select id="typeFilter" class="form-control">
+                                <option value="">All Types</option>
+                            </select>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <h4>Price Range (₹/hour)</h4>
+                            <div class="price-range">
+                                <input type="range" id="minPrice" min="0" max="200" value="0" class="range-input">
+                                <input type="range" id="maxPrice" min="0" max="200" value="200" class="range-input">
+                                <div class="price-labels">
+                                    <span id="minPriceLabel">₹0</span>
+                                    <span id="maxPriceLabel">₹200</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="filter-group">
+                            <h4>Availability</h4>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="availableOnly" checked>
+                                <span>Available only</span>
+                            </label>
+                        </div>
+                    </aside>
+
+                    <!-- Bikes Grid -->
+                    <div class="bikes-content">
+                        <div class="bikes-controls">
+                            <div class="results-info">
+                                <span id="bikesCount">0 bikes found</span>
+                            </div>
+                            <div class="sort-controls">
+                                <select id="sortBy" class="form-control">
+                                    <option value="name">Sort by Name</option>
+                                    <option value="price-low">Price: Low to High</option>
+                                    <option value="price-high">Price: High to Low</option>
+                                    <option value="rating">Highest Rated</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="bikes-grid" id="bikesGrid">
+                            <!-- Bikes will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bike Detail Page -->
+        <div id="bikeDetailPage" class="page">
+            <div class="container">
+                <div class="bike-detail" id="bikeDetailContent">
+                    <!-- Bike detail content will be populated here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- User Dashboard -->
+        <div id="dashboardPage" class="page">
+            <div class="container">
+                <div class="dashboard">
+                    <h1>My Dashboard</h1>
+                    <div class="dashboard-nav">
+                        <button class="dashboard-tab active" data-tab="bookings">My Bookings</button>
+                        <button class="dashboard-tab" data-tab="profile">Profile</button>
+                        <button class="dashboard-tab" data-tab="admin" id="adminTab" style="display: none;">Admin Panel</button>
+                    </div>
+                    
+                    <!-- Bookings Tab -->
+                    <div id="bookingsTab" class="dashboard-content active">
+                        <div class="bookings-section">
+                            <h2>Active Bookings</h2>
+                            <div id="activeBookings" class="bookings-list">
+                                <!-- Active bookings will be populated here -->
+                            </div>
+                        </div>
+                        <div class="bookings-section">
+                            <h2>Booking History</h2>
+                            <div id="bookingHistory" class="bookings-list">
+                                <!-- Booking history will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Profile Tab -->
+                    <div id="profileTab" class="dashboard-content">
+                        <div class="profile-form">
+                            <h2>Profile Information</h2>
+                            <form id="profileForm">
+                                <div class="form-group">
+                                    <label class="form-label">Full Name</label>
+                                    <input type="text" id="profileName" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Email</label>
+                                    <input type="email" id="profileEmail" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Phone</label>
+                                    <input type="tel" id="profilePhone" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">ID Proof</label>
+                                    <input type="file" id="profileIdProof" class="form-control" accept="image/*">
+                                </div>
+                                <button type="submit" class="btn btn--primary">Update Profile</button>
+                            </form>
+                        </div>
+                    </div>
+                    
+                    <!-- Admin Tab -->
+                    <div id="adminTab" class="dashboard-content">
+                        <div class="admin-panel">
+                            <h2>Admin Panel</h2>
+                            <div class="admin-stats">
+                                <div class="stat-card">
+                                    <h3>Total Bikes</h3>
+                                    <span id="totalBikes">0</span>
+                                </div>
+                                <div class="stat-card">
+                                    <h3>Active Bookings</h3>
+                                    <span id="totalActiveBookings">0</span>
+                                </div>
+                                <div class="stat-card">
+                                    <h3>Revenue Today</h3>
+                                    <span id="todayRevenue">₹0</span>
+                                </div>
+                            </div>
+                            
+                            <div class="admin-sections">
+                                <div class="admin-section">
+                                    <h3>Bike Management</h3>
+                                    <button class="btn btn--primary" id="addBikeBtn">Add New Bike</button>
+                                    <div id="adminBikesList" class="admin-bikes-list">
+                                        <!-- Admin bikes list will be populated here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Page -->
+        <div id="aboutPage" class="page">
+            <div class="container">
+                <div class="content-page">
+                    <h1>About BikeRent</h1>
+                    <p>BikeRent is India's leading bike rental platform, connecting bike owners with riders who need convenient, affordable transportation solutions.</p>
+                    <p>Founded with the mission to make bike rental simple, secure, and accessible to everyone, we provide a seamless platform for both bike owners and renters.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contactPage" class="page">
+            <div class="container">
+                <div class="content-page">
+                    <h1>Contact Us</h1>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>support@bikerent.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>+91 98765 43210</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Mumbai, Maharashtra, India</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal hidden">
+        <div class="modal-overlay" id="loginOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Login</h2>
+                <button class="modal-close" id="loginClose">&times;</button>
+            </div>
+            <form id="loginForm" class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Email or Phone</label>
+                    <input type="text" id="loginEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="loginPassword" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn--primary btn--full-width">Login</button>
+                <p class="modal-footer-text">
+                    Don't have an account? <a href="#" id="switchToSignup">Sign up</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="modal hidden">
+        <div class="modal-overlay" id="signupOverlay"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Sign Up</h2>
+                <button class="modal-close" id="signupClose">&times;</button>
+            </div>
+            <form id="signupForm" class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="signupName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" id="signupEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone</label>
+                    <input type="tel" id="signupPhone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="signupPassword" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">User Type</label>
+                    <select id="userType" class="form-control" required>
+                        <option value="customer">Customer</option>
+                        <option value="owner">Bike Owner</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn--primary btn--full-width">Sign Up</button>
+                <p class="modal-footer-text">
+                    Already have an account? <a href="#" id="switchToLogin">Login</a>
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal hidden">
+        <div class="modal-overlay" id="bookingOverlay"></div>
+        <div class="modal-content modal-content--large">
+            <div class="modal-header">
+                <h2>Book Your Bike</h2>
+                <button class="modal-close" id="bookingClose">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="booking-steps">
+                    <div class="step-indicator">
+                        <div class="step-item active" data-step="1">
+                            <span>1</span>
+                            Details
+                        </div>
+                        <div class="step-item" data-step="2">
+                            <span>2</span>
+                            Documents
+                        </div>
+                        <div class="step-item" data-step="3">
+                            <span>3</span>
+                            Payment
+                        </div>
+                    </div>
+                    
+                    <form id="bookingForm">
+                        <!-- Step 1: Booking Details -->
+                        <div class="booking-step active" data-step="1">
+                            <h3>Booking Details</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label">Pickup Date & Time</label>
+                                    <input type="datetime-local" id="bookingPickupDate" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">Return Date & Time</label>
+                                    <input type="datetime-local" id="bookingReturnDate" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Pickup Location</label>
+                                <select id="bookingPickupLocation" class="form-control" required>
+                                    <option value="">Select Pickup Location</option>
+                                </select>
+                            </div>
+                            <div class="booking-summary" id="bookingSummary">
+                                <!-- Booking summary will be populated here -->
+                            </div>
+                        </div>
+                        
+                        <!-- Step 2: Documents -->
+                        <div class="booking-step" data-step="2">
+                            <h3>Document Upload</h3>
+                            <div class="form-group">
+                                <label class="form-label">Driving License</label>
+                                <input type="file" id="drivingLicense" class="form-control" accept="image/*" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">ID Proof (Aadhar/PAN/Passport)</label>
+                                <input type="file" id="idProof" class="form-control" accept="image/*" required>
+                            </div>
+                        </div>
+                        
+                        <!-- Step 3: Payment -->
+                        <div class="booking-step" data-step="3">
+                            <h3>Payment</h3>
+                            <div class="payment-summary" id="paymentSummary">
+                                <!-- Payment summary will be populated here -->
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Promo Code</label>
+                                <div class="promo-input">
+                                    <input type="text" id="promoCode" class="form-control" placeholder="Enter promo code">
+                                    <button type="button" class="btn btn--outline" id="applyPromo">Apply</button>
+                                </div>
+                            </div>
+                            <div class="payment-methods">
+                                <h4>Select Payment Method</h4>
+                                <div class="payment-options">
+                                    <label class="payment-option">
+                                        <input type="radio" name="paymentMethod" value="upi" checked>
+                                        <span>UPI Payment</span>
+                                    </label>
+                                    <label class="payment-option">
+                                        <input type="radio" name="paymentMethod" value="card">
+                                        <span>Credit/Debit Card</span>
+                                    </label>
+                                    <label class="payment-option">
+                                        <input type="radio" name="paymentMethod" value="netbanking">
+                                        <span>Net Banking</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="booking-actions">
+                            <button type="button" class="btn btn--outline" id="prevStep" style="display: none;">Previous</button>
+                            <button type="button" class="btn btn--primary" id="nextStep">Next</button>
+                            <button type="submit" class="btn btn--primary" id="submitBooking" style="display: none;">Complete Booking</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden">
+        <div class="toast-content">
+            <span id="toastMessage"></span>
+            <button id="toastClose">&times;</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <i class="fas fa-motorcycle"></i>
+                        <span>BikeRent</span>
+                    </div>
+                    <p>Your trusted partner for bike rentals across India.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <a href="#" data-page="home">Home</a>
+                    <a href="#" data-page="bikes">Bikes</a>
+                    <a href="#" data-page="about">About</a>
+                    <a href="#" data-page="contact">Contact</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="#">Help Center</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Connect</h4>
+                    <div class="social-links">
+                        <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="#" target="_blank"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 BikeRent. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
